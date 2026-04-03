@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 400px;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .header h2 {
+      margin: 0 0 5px 0;
+      font-size: 20px;
+    }
+    .content {
+      padding: 20px;
+    }
+    .url-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .url-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    .check-btn {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    .check-btn:hover {
+      background: #5568d3;
+    }
+    .check-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .result {
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: none;
+    }
+    .result.safe {
+      background: #d4edda;
+      border: 2px solid #28a745;
+      color: #155724;
+    }
+    .result.danger {
+      background: #f8d7da;
+      border: 2px solid #dc3545;
+      color: #721c24;
+    }
+    .result.error {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      color: #856404;
+    }
+    .result h3 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+    }
+    .result p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .loading {
+      text-align: center;
+      color: #667eea;
+      padding: 15px;
+      display: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🛡️ PhishGuard AI</h2>
+    <p>Real-time Phishing Protection</p>
+  </div>
+  
+  <div class="content">
+    <input type="text" 
+           id="urlInput" 
+           class="url-input" 
+           placeholder="Enter URL (e.g., google.com)">
+    
+    <button class="check-btn" id="checkBtn">
+      🔍 Check URL
+    </button>
+    
+    <div class="loading" id="loading">
+      ⏳ Checking URL...
+    </div>
+    
+    <div id="result" class="result">
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <p id="resultURL"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
